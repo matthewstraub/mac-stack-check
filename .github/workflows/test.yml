@@ -1,0 +1,44 @@
+name: Tests
+
+# Mac minutes are precious on a private repo, so skip changes to the docs.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "assets/**"]
+  pull_request:
+    paths-ignore: ["**.md", "assets/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: macOS ${{ matrix.macos }}
+    runs-on: macos-${{ matrix.macos }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        macos: [15, 26]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Simulated tests
+        run: ./test/run-tests.zsh
+
+      - name: Install swiftDialog
+        run: sudo ./extras/install-swiftdialog.sh
+
+      # GitHub throws this Mac away afterward, so it can install and remove things.
+      - name: The real window on this Mac
+        run: ./test/on-a-real-mac.zsh
+
+      - name: Keep pictures of the windows
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-macos-${{ matrix.macos }}
+          path: /private/tmp/real-check/windows
+          if-no-files-found: ignore
+          retention-days: 14

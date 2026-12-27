@@ -62,7 +62,7 @@ The comments above the catalog explain every field, including icons.
 
 ## Good to know
 
-- **Requirements:** macOS 15 or later, because swiftDialog 3 needs it. Tested on macOS 27 with swiftDialog 3.1.
+- **Requirements:** macOS 15 or later, because swiftDialog 3 needs it. Tested on macOS 15, 26, and 27 with swiftDialog 3.1.
 - **What it reads:** app versions, and the version output of the tools in your catalog. It runs the person's shell startup files to get their PATH, the same as opening a Terminal window does.
 - **What it sends:** nothing. It only uses the network if you give it an icon or logo by URL. The summary goes to the clipboard and nowhere else, and it includes the person's name, username, and serial number.
 - **Logs:** `/private/var/log/mac-stack-check.log` when an MDM or sudo runs it, and `~/Library/Logs/mac-stack-check.log` when a person does.
@@ -76,6 +76,8 @@ The comments above the catalog explain every field, including icons.
 ```
 
 They cover how the script behaves under Jamf Pro, Fleet, sudo, and a regular user, with stand ins for root, launchd, and swiftDialog.
+
+Every change also gets [tested for real](test/on-a-real-mac.zsh) on GitHub's macOS 15 and 26 machines. The script runs as root in the background the way an MDM runs it, the real window opens, and apps and tools get installed and removed while it watches.
 
 ## License
 
