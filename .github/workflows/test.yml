@@ -4,9 +4,9 @@ name: Tests
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "assets/**", test/fleet-guide.sh, .github/workflows/fleet-guide.yml]
+    paths-ignore: ["**.md", "assets/**", "test/*fleet*", ".github/workflows/fleet-*.yml"]
   pull_request:
-    paths-ignore: ["**.md", "assets/**", test/fleet-guide.sh, .github/workflows/fleet-guide.yml]
+    paths-ignore: ["**.md", "assets/**", "test/*fleet*", ".github/workflows/fleet-*.yml"]
   workflow_dispatch:
 
 permissions:

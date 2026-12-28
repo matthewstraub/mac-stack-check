@@ -1,0 +1,60 @@
+name: Fleet agent
+
+# Fleet's real server and real agent, on one of GitHub's Macs. It takes a while,
+# so run it by hand when the way the script starts changes.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FLEET_VERSION: v5.0.1
+
+jobs:
+  build:
+    name: Build the Fleet server for a Mac
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v5
+        id: cache
+        with:
+          path: fleet-darwin
+          key: fleet-darwin-${{ env.FLEET_VERSION }}-${{ hashFiles('test/build-fleet-server.sh') }}
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.27"
+          cache: false
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: npm install -g yarn@1.22.22 && ./test/build-fleet-server.sh fleet-darwin
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fleet-darwin
+          path: fleet-darwin
+          retention-days: 3
+
+  agent:
+    name: Fleet's agent on a Mac
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: fleet-darwin
+      - run: ./test/fleet-agent.zsh fleet-darwin
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: fleet-windows
+          path: /private/tmp/fleet-agent/windows
+          if-no-files-found: ignore
+          retention-days: 14

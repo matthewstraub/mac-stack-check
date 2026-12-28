@@ -2,6 +2,10 @@
 
 Two pieces: swiftDialog on your Macs, and the script as a self-service item. You'll need Fleet Premium for self-service and Fleet-maintained apps.
 
+Everything here is tested on Fleet 5, from enrolling a Mac to clicking **Run**.
+
+![Fleet's self-service page, with Acme Apps & Tools in the list and a Run button next to it](../assets/fleet-self-service.png)
+
 ## 1. Edit the script
 
 Fleet doesn't pass settings to scripts the way Jamf does, so set your company name, colors, and catalog in `mac-stack-check.sh` before you upload it.
@@ -54,7 +58,7 @@ software:
 
 ## 4. Check it
 
-1. On a test Mac, click the Fleet icon in the menu bar, choose **Self-service**, and select **Run**. Fleet should show it as finished almost right away, and the window should appear a few seconds later and stay open.
+1. On a test Mac, click the Fleet icon in the menu bar, choose **Self-service**, and select **Run**. Give it up to half a minute, since Fleet's agent picks up requests on a timer. The window opens, and Fleet marks it finished while the window stays open.
 2. Open it on a developer's Mac or two, and compare the Dev Tools rows with what their Terminal says. If their shell setup is unusual, this is where you'd see it.
 
 If something's off, look at the log on that Mac:
