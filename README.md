@@ -79,6 +79,8 @@ They cover how the script behaves under Jamf Pro, Fleet, sudo, and a regular use
 
 Every change also gets [tested for real](test/on-a-real-mac.zsh) on GitHub's macOS 15 and 26 machines. The script runs as root in the background the way an MDM runs it, the real window opens, and apps and tools get installed and removed while it watches.
 
+The YAML in the Fleet guide is [applied to a real Fleet server](test/fleet-guide.sh) whenever it changes.
+
 ## License
 
 [MIT](LICENSE). Built by [Matt Straub](https://mattstraub.com). Not affiliated with Jamf, Fleet, or the swiftDialog project.

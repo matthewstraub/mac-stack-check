@@ -43,13 +43,13 @@ software:
   fleet_maintained_apps:
     - slug: swiftdialog/darwin
   packages:
-    - path: ../lib/macos/scripts/mac-stack-check.sh
+    - path: ../platforms/macos/scripts/mac-stack-check.sh
       display_name: Acme Apps & Tools
       self_service: true
       categories:
         - "🛟 Support"
       icon:
-        path: ../lib/icons/mac-stack-check.png
+        path: ../platforms/all/icons/mac-stack-check.png
 ```
 
 ## 4. Check it

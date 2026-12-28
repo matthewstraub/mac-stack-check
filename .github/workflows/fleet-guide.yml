@@ -1,0 +1,23 @@
+name: Fleet guide
+
+# Applies the YAML in docs/fleet.md to a throwaway Fleet server, whenever
+# something it depends on changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/fleet.md, test/fleet-guide.sh, assets/icon.png, "mac-stack-check.sh", .github/workflows/fleet-guide.yml]
+  pull_request:
+    paths: [docs/fleet.md, test/fleet-guide.sh, assets/icon.png, "mac-stack-check.sh", .github/workflows/fleet-guide.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    name: The guide works on Fleet 5
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./test/fleet-guide.sh
