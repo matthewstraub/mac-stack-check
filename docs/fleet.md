@@ -17,7 +17,7 @@ swiftDialog is a [Fleet-maintained app](https://fleetdm.com/guides/fleet-maintai
 SELECT 1 FROM apps WHERE bundle_identifier = 'au.csiro.dialog' AND path != '/opt/orbit/bin/swiftDialog/macos/stable/Dialog.app';
 ```
 
-3. In the policy's **Automation** column, choose **Install software** and pick swiftDialog.
+3. Back on the **Policies** page, select the pencil icon in that policy's **Automation** column, choose **Install software**, and pick swiftDialog.
 
 Keep the `path` part of that query. Fleet uses its own private copy of swiftDialog for Mac setup and migration, and without that line the policy can pass on a Mac where this script can't find swiftDialog.
 
